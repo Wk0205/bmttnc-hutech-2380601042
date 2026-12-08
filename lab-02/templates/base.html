@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Thực hành Bảo mật thông tin nâng cao{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #1e293b;
+        }
+        .navbar-custom {
+            background: #0f172a;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: #f8fafc !important;
+        }
+        .navbar-custom .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 6px 12px !important;
+            margin: 0 2px;
+            transition: all 0.2s ease;
+        }
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #ffffff !important;
+            background: rgba(59, 130, 246, 0.25);
+        }
+        .card-modern {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+        }
+        .section-header {
+            border-radius: 14px 14px 0 0;
+            padding: 14px 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .header-encrypt {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+        }
+        .header-decrypt {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: #ffffff;
+        }
+        .result-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-top: 16px;
+        }
+        .result-box.decrypt-result {
+            border-left-color: #059669;
+        }
+        .result-value {
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            word-break: break-all;
+            background: #e2e8f0;
+            padding: 6px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .matrix-table {
+            width: auto;
+            margin-top: 8px;
+        }
+        .matrix-table td {
+            width: 36px;
+            height: 36px;
+            text-align: center;
+            vertical-align: middle;
+            font-family: "Consolas", monospace;
+            font-weight: 700;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+        }
+        .cipher-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            margin-bottom: 10px;
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+        }
+        .btn-rounded {
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 8px 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">BMTTNC - Lab 02</a>
+            <div class="navbar-nav ml-auto flex-row flex-wrap">
+                <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="/">Trang chủ</a>
+                <a class="nav-link {% if active_page == 'caesar' %}active{% endif %}" href="/caesar">Caesar</a>
+                <a class="nav-link {% if active_page == 'vigenere' %}active{% endif %}" href="/vigenere">Vigenère</a>
+                <a class="nav-link {% if active_page == 'railfence' %}active{% endif %}" href="/railfence">Rail Fence</a>
+                <a class="nav-link {% if active_page == 'playfair' %}active{% endif %}" href="/playfair">Playfair</a>
+                <a class="nav-link {% if active_page == 'transposition' %}active{% endif %}" href="/transposition">Transposition</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        function copyText(elementId, btn) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const oldText = btn.innerText;
+                btn.innerText = "Đã copy!";
+                setTimeout(() => btn.innerText = oldText, 1200);
+            });
+        }
+    </script>
+</body>
+</html>

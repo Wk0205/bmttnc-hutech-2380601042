@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ cipher_title }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+    <div>
+        <h3 class="font-weight-bold mb-1">{{ cipher_heading }}</h3>
+        <p class="text-muted small mb-0">{{ cipher_hint }}</p>
+    </div>
+    <a href="/" class="btn btn-outline-secondary btn-rounded btn-sm mt-2 mt-sm-0">&larr; Quay lại Trang chủ</a>
+</div>
+
+{% if error %}
+<div class="alert alert-danger" role="alert">
+    <strong>Lỗi:</strong> {{ error }}
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card card-modern h-100">
+            <div class="section-header header-encrypt">ENCRYPTION (MÃ HOÁ)</div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ encrypt_action }}">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Plain text:</label>
+                        <input type="text" class="form-control" name="inputPlainText"
+                               value="{{ plain_text or '' }}"
+                               placeholder="{{ plain_placeholder }}" required autofocus/>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Key:</label>
+                        <input type="{{ key_type }}" class="form-control" name="inputKeyPlain"
+                               value="{{ key_plain or '' }}"
+                               placeholder="{{ key_placeholder }}" required/>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-rounded btn-block">Encrypt</button>
+                </form>
+
+                {% if encrypted_text is not none %}
+                <div class="result-box">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="small font-weight-bold text-primary">KẾT QUẢ MÃ HOÁ</span>
+                        <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2"
+                                onclick="copyText('encryptedOutput', this)">Copy</button>
+                    </div>
+                    <div class="small text-muted mt-2">
+                        Plain text: <strong>{{ plain_text }}</strong> &nbsp;|&nbsp; Key: <strong>{{ key_plain }}</strong>
+                    </div>
+                    <div class="mt-2">
+                        <div class="small text-muted">Encrypted text:</div>
+                        <span id="encryptedOutput" class="result-value">{{ encrypted_text }}</span>
+                    </div>
+                    {% if matrix_encrypt %}
+                    <div class="mt-3">
+                        <div class="small text-muted">Playfair Matrix (5×5):</div>
+                        <table class="table table-sm matrix-table mb-0">
+                            {% for row in matrix_encrypt %}
+                            <tr>
+                                {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card card-modern h-100">
+            <div class="section-header header-decrypt">DECRYPTION (GIẢI MÃ)</div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ decrypt_action }}">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Cipher text:</label>
+                        <input type="text" class="form-control" name="inputCipherText"
+                               value="{{ cipher_text or '' }}"
+                               placeholder="{{ cipher_placeholder }}" required/>
+                    </div>
+                    <div class="form-group">
+                        <label class="font-weight-bold">Key:</label>
+                        <input type="{{ key_type }}" class="form-control" name="inputKeyCipher"
+                               value="{{ key_cipher or '' }}"
+                               placeholder="{{ key_placeholder }}" required/>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-rounded btn-block">Decrypt</button>
+                </form>
+
+                {% if decrypted_text is not none %}
+                <div class="result-box decrypt-result">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="small font-weight-bold text-success">KẾT QUẢ GIẢI MÃ</span>
+                        <button type="button" class="btn btn-sm btn-outline-success py-0 px-2"
+                                onclick="copyText('decryptedOutput', this)">Copy</button>
+                    </div>
+                    <div class="small text-muted mt-2">
+                        Cipher text: <strong>{{ cipher_text }}</strong> &nbsp;|&nbsp; Key: <strong>{{ key_cipher }}</strong>
+                    </div>
+                    <div class="mt-2">
+                        <div class="small text-muted">Decrypted text:</div>
+                        <span id="decryptedOutput" class="result-value">{{ decrypted_text }}</span>
+                    </div>
+                    {% if matrix_decrypt %}
+                    <div class="mt-3">
+                        <div class="small text-muted">Playfair Matrix (5×5):</div>
+                        <table class="table table-sm matrix-table mb-0">
+                            {% for row in matrix_decrypt %}
+                            <tr>
+                                {% for cell in row %}<td>{{ cell }}</td>{% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
