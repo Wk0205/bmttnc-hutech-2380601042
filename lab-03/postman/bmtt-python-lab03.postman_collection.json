@@ -1,0 +1,671 @@
+{
+  "info": {
+    "name": "bmtt-python Lab03 (RSA, ECC & Classical Ciphers)",
+    "description": "Collection day du cho Bai 3 THBMTT: RSA (generate_keys, encrypt, decrypt, sign, verify), ECC (generate_keys, sign, verify), va cac thuat toan co dien (Caesar, Vigenere, Rail Fence, Playfair, Transposition).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000/api"
+    },
+    {
+      "key": "rsa_ciphertext",
+      "value": ""
+    },
+    {
+      "key": "rsa_signature",
+      "value": ""
+    },
+    {
+      "key": "ecc_signature",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "RSA",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rsa/generate_keys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rsa",
+                "generate_keys"
+              ]
+            }
+          }
+        },
+        {
+          "name": "encrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.encrypted_message) {",
+                  "        pm.collectionVariables.set('rsa_ciphertext', data.encrypted_message);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"key_type\": \"public\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rsa",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ciphertext\": \"{{rsa_ciphertext}}\",\n    \"key_type\": \"private\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rsa",
+                "decrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "sign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.signature) {",
+                  "        pm.collectionVariables.set('rsa_signature', data.signature);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/sign",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rsa",
+                "sign"
+              ]
+            }
+          }
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"signature\": \"{{rsa_signature}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "rsa",
+                "verify"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ECC",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ecc/generate_keys",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecc",
+                "generate_keys"
+              ]
+            }
+          }
+        },
+        {
+          "name": "sign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.signature) {",
+                  "        pm.collectionVariables.set('ecc_signature', data.signature);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/ecc/sign",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecc",
+                "sign"
+              ]
+            }
+          }
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"signature\": \"{{ecc_signature}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/ecc/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ecc",
+                "verify"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CAESAR",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plain_text\": \"HUTECH\",\n    \"key\": \"4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/caesar/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "caesar",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cipher_text\": \"LYXIGL\",\n    \"key\": \"4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/caesar/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "caesar",
+                "decrypt"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "VIGENERE",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plain_text\": \"HUTECH\",\n    \"key\": \"ABC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/vigenere/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vigenere",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cipher_text\": \"HVVEDJ\",\n    \"key\": \"ABC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/vigenere/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "vigenere",
+                "decrypt"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "RAIL FENCE",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plain_text\": \"HUTECHUNIVERSITY\",\n    \"key\": \"3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/railfence/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "railfence",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cipher_text\": \"HCISUEHNVRIYTUET\",\n    \"key\": \"3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/railfence/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "railfence",
+                "decrypt"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PLAYFAIR",
+      "item": [
+        {
+          "name": "creatematrix",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/creatematrix",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "creatematrix"
+              ]
+            }
+          }
+        },
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plain_text\": \"HOMNAYHANHDONG\",\n    \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cipher_text\": \"FHOANBBOOYHRYQ\",\n    \"key\": \"MONARCHY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/playfair/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "playfair",
+                "decrypt"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TRANSPOSITION",
+      "item": [
+        {
+          "name": "encrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"plain_text\": \"HUTECH\",\n    \"key\": \"3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/transposition/encrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transposition",
+                "encrypt"
+              ]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cipher_text\": \"HEUCTH\",\n    \"key\": \"3\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/transposition/decrypt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "transposition",
+                "decrypt"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
